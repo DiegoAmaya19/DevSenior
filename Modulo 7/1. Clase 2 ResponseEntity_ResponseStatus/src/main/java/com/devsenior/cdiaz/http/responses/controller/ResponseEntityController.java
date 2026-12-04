@@ -22,41 +22,6 @@ public class ResponseEntityController {
 
     @GetMapping("/suma/{num1}/{num2}")
     public ResponseEntity<SumaResponse> getSuma(@PathVariable String num1, @PathVariable String num2) {
-        
-        // if (num1.isBlank()) {
-        //     return ResponseEntity.badRequest()
-        //             .body(SumaResponse.builder()
-        //                     .isError(true)
-        //                     .errorMessage("El primer numero está en blanco")
-        //                     .build());
-        // }
-
-        // if (num2.isBlank()) {
-        //     return ResponseEntity.badRequest()
-        //             .body(SumaResponse.builder()
-        //                     .isError(true)
-        //                     .errorMessage("El segundo numero está en blanco")
-        //                     .build());
-        // }
-
-        // for (var l : num1.toCharArray()) {
-        //     if (!Character.isDigit(l)) {
-        //         return ResponseEntity.badRequest()
-        //                 .body(SumaResponse.builder()
-        //                         .isError(true)
-        //                         .errorMessage("El numero 1 no es un numero válido")
-        //                         .build());
-        //     }
-        // }
-
-        // for (var l : num2.toCharArray()) {
-        //     if (!Character.isDigit(l)) {
-        //         return ResponseEntity.badRequest().body(SumaResponse.builder()
-        //                 .isError(true)
-        //                 .errorMessage("El numero 2 no es un numero válido")
-        //                 .build());
-        //     }
-        // }
 
         return ResponseEntity.ok().body(
                 SumaResponse.builder()
