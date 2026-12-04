@@ -17,38 +17,40 @@ import lombok.Data;
 public class GlobalExceptionHandler {
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<ApiErrorResponse> handleMethodArgumentNotValidException(MethodArgumentNotValidException ex, HttpServletRequest request) {
+    public ResponseEntity<ApiErrorResponse> handleMethodArgumentNotValidException(MethodArgumentNotValidException ex,
+            HttpServletRequest request) {
         System.err.println(ex);
 
-        var response = new ApiErrorResponse(HttpStatus.BAD_REQUEST,
+        var response = new ApiErrorResponse(
+                HttpStatus.BAD_REQUEST,
                 ex.getFieldError().getDefaultMessage(),
                 request.getRequestURI());
 
         return new ResponseEntity<ApiErrorResponse>(response, HttpStatus.BAD_REQUEST);
     }
-    
 
     @ExceptionHandler(RuntimeException.class)
     public ResponseEntity<ApiErrorResponse> handleRuntimeException(RuntimeException ex, HttpServletRequest request) {
-        var response = new ApiErrorResponse(HttpStatus.INTERNAL_SERVER_ERROR,
-                "Ocurrió un error no esperado: " + ex.getMessage(),
+        var response = new ApiErrorResponse(HttpStatus.BAD_REQUEST,
+                "Ocurrió un error, datos enviados erroneos " + ex.getMessage(),
                 request.getRequestURI());
 
-        return new ResponseEntity<ApiErrorResponse>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+        return new ResponseEntity<ApiErrorResponse>(response, HttpStatus.BAD_REQUEST);
     }
-    
+
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiErrorResponse> handleException(Exception ex, HttpServletRequest request) {
+        
         ex.printStackTrace();
 
         var response = new ApiErrorResponse(HttpStatus.INTERNAL_SERVER_ERROR,
-                "Ha ocurrido un error inesperado. Por favor, intente mas tarde",
+                "Ha ocurrido un error inesperado. Por favor, intente mas tarde "+ex.getClass().getSimpleName(),
                 request.getRequestURI());
 
         return new ResponseEntity<ApiErrorResponse>(response, HttpStatus.INTERNAL_SERVER_ERROR);
     }
-    
-   @Data
+
+    @Data
     public static class ApiErrorResponse {
         @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss")
         private LocalDateTime timestamp;
